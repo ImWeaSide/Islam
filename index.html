@@ -1,0 +1,330 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f14" />
+  <title>نور | Portail Islamique</title>
+  <link rel="preconnect" href="https://api.alquran.cloud" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Background -->
+  <div class="bg">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- Top header -->
+  <header class="topbar glass">
+    <div class="brand">
+      <div class="logo">نور</div>
+      <div class="brandText">
+        <div class="title">Portail Islamique</div>
+        <div class="subtitle">Histoires • Foi • Islam • Coran (Maher)</div>
+      </div>
+    </div>
+
+    <div class="topActions">
+      <button id="themeBtn" class="btn glass" type="button" aria-label="Changer le thème">
+        <span class="icon">☾</span><span class="label">Thème</span>
+      </button>
+      <button id="openQuranBtn" class="btn primary" type="button">
+        <span class="icon">📖</span><span class="label">Ouvrir le Coran</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section id="home" class="card hero glass">
+      <div class="heroText">
+        <h1>Apprendre, écouter, et lire — simplement.</h1>
+        <p>
+          Un portail moderne (style glass) pour réviser l’essentiel : <b>piliers</b>, <b>prophètes</b>,
+          et <b>lecture du Coran</b> avec la récitation de <b>Maher Al-Muaiqly</b>.
+        </p>
+
+        <div class="heroCtas">
+          <button class="btn primary" id="ctaQuran" type="button">📖 Coran (lecture + audio)</button>
+          <button class="btn glass" data-scroll="#prophets" type="button">🕋 Histoires des prophètes</button>
+        </div>
+
+        <div class="chips">
+          <span class="chip glass">Responsive Android</span>
+          <span class="chip glass">Mini-player</span>
+          <span class="chip glass">Traduction FR</span>
+          <span class="chip glass">Lecture Arabe (Uthmani)</span>
+        </div>
+      </div>
+
+      <div class="heroSide glass">
+        <div class="kpi">
+          <div class="kpiNum" id="kpiSurahs">114</div>
+          <div class="kpiLabel">Sourates</div>
+        </div>
+        <div class="kpi">
+          <div class="kpiNum">6</div>
+          <div class="kpiLabel">Piliers de la Foi</div>
+        </div>
+        <div class="kpi">
+          <div class="kpiNum">5</div>
+          <div class="kpiLabel">Piliers de l’Islam</div>
+        </div>
+        <div class="tip">
+          Astuce : sur mobile, la navbar flottante en bas est pensée pour le pouce.
+        </div>
+      </div>
+    </section>
+
+    <!-- Pillars of Faith -->
+    <section id="iman" class="card glass">
+      <div class="sectionHead">
+        <h2>Piliers de la Foi (Al-Iman)</h2>
+        <p>Les fondations de la croyance : ce que le musulman atteste dans le cœur.</p>
+      </div>
+      <div class="grid2" id="imanGrid"></div>
+    </section>
+
+    <!-- Pillars of Islam -->
+    <section id="islam" class="card glass">
+      <div class="sectionHead">
+        <h2>Piliers de l’Islam</h2>
+        <p>Les actes structurants : ce que le musulman met en pratique.</p>
+      </div>
+      <div class="grid2" id="islamGrid"></div>
+    </section>
+
+    <!-- Prophets -->
+    <section id="prophets" class="card glass">
+      <div class="sectionHead">
+        <h2>Histoires des Prophètes</h2>
+        <p>
+          Résumés simples et utiles (pas une biographie exhaustive). Clique un prophète pour lire.
+        </p>
+      </div>
+
+      <div class="toolbar">
+        <input id="prophetSearch" class="input glass" type="search" placeholder="Rechercher (ex: Moussa, Ibrahim, Nuh…)" />
+        <select id="prophetFilter" class="select glass">
+          <option value="all">Tous</option>
+          <option value="ululazm">Messagers de ferme résolution (Ulûl-ʿAzm)</option>
+          <option value="others">Autres prophètes</option>
+        </select>
+      </div>
+
+      <div class="prophetGrid" id="prophetGrid"></div>
+    </section>
+
+    <!-- Quran -->
+    <section id="quran" class="card glass">
+      <div class="sectionHead">
+        <h2>Le Coran</h2>
+        <p>
+          Lecture + audio (Maher Al-Muaiqly). Choisis une sourate : tu peux lire (Arabe + FR) et écouter.
+        </p>
+      </div>
+
+      <div class="toolbar">
+        <input id="surahSearch" class="input glass" type="search" placeholder="Chercher une sourate (nom/numéro)" />
+        <button id="refreshSurahs" class="btn glass" type="button">↻ Rafraîchir</button>
+      </div>
+
+      <div class="surahLayout">
+        <div class="surahList glass" id="surahList" aria-label="Liste des sourates">
+          <div class="listSkeleton" id="surahSkeleton">
+            <div class="skLine"></div><div class="skLine"></div><div class="skLine"></div>
+            <div class="skLine"></div><div class="skLine"></div><div class="skLine"></div>
+          </div>
+        </div>
+
+        <div class="nowPanel glass">
+          <div class="nowHead">
+            <div class="nowTitle">
+              <div class="muted">En cours</div>
+              <div class="big" id="nowSurahName">—</div>
+              <div class="small" id="nowMeta">Choisis une sourate.</div>
+            </div>
+            <div class="nowBtns">
+              <button id="openReaderBtn" class="btn glass" type="button" disabled>📖 Lecture</button>
+              <button id="openPlayerBtn" class="btn primary" type="button" disabled>▶︎ Player</button>
+            </div>
+          </div>
+
+          <div class="progressWrap">
+            <div class="timeRow">
+              <span id="curTime">0:00</span>
+              <span id="durTime">0:00</span>
+            </div>
+            <input id="seek" class="range" type="range" min="0" max="100" value="0" step="0.1" />
+          </div>
+
+          <div class="controls">
+            <button id="prevBtn" class="btn glass" type="button" aria-label="Précédent">⏮</button>
+            <button id="playBtn" class="btn primary" type="button" aria-label="Lecture/Pause" disabled>▶︎</button>
+            <button id="nextBtn" class="btn glass" type="button" aria-label="Suivant">⏭</button>
+            <button id="muteBtn" class="btn glass" type="button" aria-label="Muet">🔊</button>
+
+            <div class="spacer"></div>
+
+            <label class="volLabel muted" for="vol">Volume</label>
+            <input id="vol" class="range vol" type="range" min="0" max="1" value="0.9" step="0.01" />
+          </div>
+
+          <div class="note muted">
+            Source audio : <b>server12.mp3quran.net/maher/</b> (format 001.mp3 … 114.mp3)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footerCard glass">
+        <div class="muted">
+          Conçu pour être léger et lisible. Les contenus “histoires” sont des résumés généraux.
+        </div>
+        <div class="muted">
+          APIs : alquran.cloud (texte + traduction), mp3quran (audio).
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Floating Navbar -->
+  <nav class="fabNav glass" aria-label="Navigation">
+    <button class="navItem" data-scroll="#home" aria-label="Accueil">
+      <span class="nIco">🏠</span><span class="nTxt">Accueil</span>
+    </button>
+    <button class="navItem" data-scroll="#iman" aria-label="Foi">
+      <span class="nIco">✨</span><span class="nTxt">Foi</span>
+    </button>
+    <button class="navItem" data-scroll="#islam" aria-label="Islam">
+      <span class="nIco">🕌</span><span class="nTxt">Islam</span>
+    </button>
+    <button class="navItem" data-scroll="#prophets" aria-label="Prophètes">
+      <span class="nIco">📜</span><span class="nTxt">Prophètes</span>
+    </button>
+    <button class="navItem primary" data-scroll="#quran" aria-label="Coran">
+      <span class="nIco">📖</span><span class="nTxt">Coran</span>
+    </button>
+  </nav>
+
+  <!-- Mini Player -->
+  <div id="miniPlayer" class="miniPlayer glass hidden" role="region" aria-label="Mini lecteur">
+    <div class="miniLeft">
+      <div class="miniArt">♪</div>
+      <div class="miniMeta">
+        <div class="miniTitle" id="miniTitle">—</div>
+        <div class="miniSub muted" id="miniSub">Maher Al-Muaiqly</div>
+      </div>
+    </div>
+    <div class="miniRight">
+      <button id="miniPrev" class="btn glass" type="button" aria-label="Précédent">⏮</button>
+      <button id="miniPlay" class="btn primary" type="button" aria-label="Lecture/Pause">▶︎</button>
+      <button id="miniNext" class="btn glass" type="button" aria-label="Suivant">⏭</button>
+      <button id="miniExpand" class="btn glass" type="button" aria-label="Agrandir">⤢</button>
+    </div>
+  </div>
+
+  <!-- Full Player Modal -->
+  <div id="playerModal" class="modal hidden" aria-hidden="true">
+    <div class="modalBack" data-close="player"></div>
+    <div class="modalCard glass">
+      <div class="modalHead">
+        <div>
+          <div class="muted">Récitation</div>
+          <div class="modalTitle" id="playerTitle">—</div>
+          <div class="muted">Maher Al-Muaiqly</div>
+        </div>
+        <button class="btn glass" data-close="player" type="button">✕</button>
+      </div>
+
+      <div class="modalBody">
+        <div class="bigCenter" id="playerBig">📖</div>
+
+        <div class="progressWrap">
+          <div class="timeRow">
+            <span id="curTime2">0:00</span>
+            <span id="durTime2">0:00</span>
+          </div>
+          <input id="seek2" class="range" type="range" min="0" max="100" value="0" step="0.1" />
+        </div>
+
+        <div class="controls bigCtrls">
+          <button id="prevBtn2" class="btn glass" type="button" aria-label="Précédent">⏮</button>
+          <button id="playBtn2" class="btn primary" type="button" aria-label="Lecture/Pause">▶︎</button>
+          <button id="nextBtn2" class="btn glass" type="button" aria-label="Suivant">⏭</button>
+        </div>
+
+        <div class="controls">
+          <button id="muteBtn2" class="btn glass" type="button" aria-label="Muet">🔊</button>
+          <label class="volLabel muted" for="vol2">Volume</label>
+          <input id="vol2" class="range vol" type="range" min="0" max="1" value="0.9" step="0.01" />
+          <div class="spacer"></div>
+          <button id="openReaderBtn2" class="btn glass" type="button">📖 Lecture</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reader Modal -->
+  <div id="readerModal" class="modal hidden" aria-hidden="true">
+    <div class="modalBack" data-close="reader"></div>
+    <div class="modalCard glass readerCard">
+      <div class="modalHead">
+        <div>
+          <div class="muted">Lecture</div>
+          <div class="modalTitle" id="readerTitle">—</div>
+          <div class="muted" id="readerMeta">Arabe (Uthmani) + Français</div>
+        </div>
+        <button class="btn glass" data-close="reader" type="button">✕</button>
+      </div>
+
+      <div class="readerTools">
+        <button id="readerFontMinus" class="btn glass" type="button" aria-label="Diminuer police">A−</button>
+        <button id="readerFontPlus" class="btn glass" type="button" aria-label="Augmenter police">A+</button>
+        <div class="spacer"></div>
+        <label class="toggle glass">
+          <input id="toggleFr" type="checkbox" checked />
+          <span>FR</span>
+        </label>
+        <label class="toggle glass">
+          <input id="toggleAr" type="checkbox" checked />
+          <span>AR</span>
+        </label>
+      </div>
+
+      <div class="readerBody" id="readerBody">
+        <div class="readerSkeleton">
+          <div class="skLine"></div><div class="skLine"></div><div class="skLine"></div><div class="skLine"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prophet Modal -->
+  <div id="prophetModal" class="modal hidden" aria-hidden="true">
+    <div class="modalBack" data-close="prophet"></div>
+    <div class="modalCard glass">
+      <div class="modalHead">
+        <div>
+          <div class="muted">Histoire</div>
+          <div class="modalTitle" id="prophetTitle">—</div>
+          <div class="muted" id="prophetTag">—</div>
+        </div>
+        <button class="btn glass" data-close="prophet" type="button">✕</button>
+      </div>
+      <div class="modalBody">
+        <div class="story" id="prophetStory"></div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audio" preload="none" crossorigin="anonymous"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
